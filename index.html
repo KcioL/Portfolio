@@ -175,18 +175,37 @@
                     </div>
                 </div>
 
-                <div class="carte-projet carte-centree" data-id="modal-7">
-                    <div class="icone-projet">
-                        <i class="fa-solid fa-layer-group"></i>
+                <!-- Stage + alternance sur la même ligne, centrés -->
+                <div class="ligne-experiences">
+                    <div class="carte-projet" data-id="modal-7">
+                        <div class="icone-projet">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div class="info-projet">
+                            <h3>Stage</h3>
+                            <p>Création d'un site web interne à l'entreprise interrogeant leur base de données.</p>
+                            <div class="boutons-projet">
+                                <span class="texte-details">En savoir plus</span>
+                                <a href="files/stage.pdf" class="bouton-pdf" download target="_blank" title="Télécharger le PDF">
+                                    <i class="fa-solid fa-file-pdf"></i> PDF
+                                </a>
+                            </div>
+                        </div>
                     </div>
-                    <div class="info-projet">
-                        <h3>Stage</h3>
-                        <p>Création d'un site web interne à l'entreprise interrogeant leur base de données.</p>
-                        <div class="boutons-projet">
-                            <span class="texte-details">En savoir plus</span>
-                            <a href="files/stage.pdf" class="bouton-pdf" download target="_blank" title="Télécharger le PDF">
-                                <i class="fa-solid fa-file-pdf"></i> PDF
-                            </a>
+
+                    <div class="carte-projet" data-id="modal-8">
+                        <div class="icone-projet">
+                            <i class="fa-solid fa-flask"></i>
+                        </div>
+                        <div class="info-projet">
+                            <h3>Alternance</h3>
+                            <p>Mise en place d'un LIMS (logiciel de laboratoire) chez AXPLORA, industrie pharmaceutique.</p>
+                            <div class="boutons-projet">
+                                <span class="texte-details">En savoir plus</span>
+                                <a href="files/alternance.pdf" class="bouton-pdf" download target="_blank" title="Télécharger le rapport">
+                                    <i class="fa-solid fa-file-pdf"></i> PDF
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -233,7 +252,7 @@
                 <div class="etape-parcours">
                     <div class="date-etape">2025 - 2026</div>
                     <h4>Alternance data analyst</h4>
-                    <p>AXPLORA - Création de master data et de carte de controle dans un LIMS (logiciel de gestion de laboratoire)</p>
+                    <p>AXPLORA - Création de master data et de cartes de contrôle dans un LIMS (logiciel de gestion de laboratoire)</p>
                 </div>
 
                 <div class="etape-parcours">
@@ -362,6 +381,22 @@
                 <li><strong>SQL & Optimisation :</strong> Rédaction et optimisation de requêtes SQL complexes (jointures, filtres dynamiques) pour extraire les données pertinentes.</li>
                 <li><strong>Statistiques Industrielles :</strong> Intégration d'algorithmes en PHP pour calculer les indicateurs de capabilité (Cp, Cpk) et le rendement (FPY).</li>
                 <li><strong>Visualisation de Données :</strong> Utilisation de la librairie <strong>Chart.js</strong> pour créer des graphiques interactifs (Droites de Henry, Courbes de Gauss, Histogrammes).</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Alternance 2025-2026 -->
+    <div id="modal-8" class="fenetre-modale">
+        <div class="contenu-modale">
+            <span class="bouton-fermer">&times;</span>
+            <h2>Alternance AXPLORA : Intégration d'un LIMS</h2>
+            <div class="ligne-separation"></div>
+            <p><strong>Contexte :</strong> Alternance de 3ème année au service Contrôle Qualité du site de Mourenx (CDMO pharmaceutique). Le labo passait d'une gestion papier à un système numérique, le LIMS <strong>LabVantage</strong>, pour répondre aux exigences d'un nouveau client américain (normes FDA).</p>
+            <ul>
+                <li><strong>Master Data :</strong> Paramétrage des données de référence des produits, matières premières et IPC (paramètres, unités, analyses, groupes d'analyses, consommables, instruments, spécifications, plans d'échantillonnage).</li>
+                <li><strong>Cartes de contrôle :</strong> Vérification de la normalité des données (droite de Henry), limites à ±3σ et alertes automatiques OOT (hors tendance) / OOS (hors spécification).</li>
+                <li><strong>Procédures :</strong> Rédaction de la SOP de création des cartes de contrôle pour rendre les futurs Key Users autonomes.</li>
+                <li><strong>Environnement réglementé :</strong> Validation selon le GAMP 5 et le cycle en V, Data Integrity, travail sur trois environnements (dev, val, prod).</li>
             </ul>
         </div>
     </div>

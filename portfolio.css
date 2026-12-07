@@ -191,11 +191,15 @@ ul { list-style: none; }
     box-shadow: 0 0 20px rgba(0, 238, 255, 0.2);
 }
 
-/* Carte centrée seule sur une ligne */
-.carte-centree {
+/* Dernière ligne : stage et alternance côte à côte, centrés */
+.ligne-experiences {
     grid-column: 1 / -1;
-    justify-self: center;
-    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+.ligne-experiences .carte-projet {
+    flex: 1;
     max-width: 350px;
 }
 
@@ -365,8 +369,9 @@ footer { background: var(--bg-alt); padding: 30px; text-align: center; border-to
     .grille-profil, .conteneur-cv { grid-template-columns: 1fr; }
     .conteneur-telechargement-cv { grid-column: span 1; }
     
-    /* Reset de la carte centrée */
-    .carte-centree { grid-column: auto; max-width: none; }
+    /* Sur mobile les deux cartes passent l'une sous l'autre */
+    .ligne-experiences { flex-direction: column; gap: 30px; }
+    .ligne-experiences .carte-projet { max-width: none; }
     
     .contenu-accueil h1 { font-size: 2.5rem; }
 }
