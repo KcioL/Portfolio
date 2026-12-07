@@ -1,56 +1,5 @@
-/* Suivi des visites — à copier à la racine de chaque site suivi par le tableau de bord.
- *
- * Installation dans un site : copier ce fichier à la racine du site, puis ajouter dans chaque page
- *   <script src="suivi.js" data-site="nom-du-site" data-base="https://….firebasedatabase.app" defer></script>
- * (avec le bon chemin, par exemple ../suivi.js dans un sous-dossier). « nom-du-site » : 2 à 30
- * caractères parmi a-z, 0-9 et « - ». data-base : adresse de la Realtime Database du site, où ranger
- * les chiffres. Cette base doit avoir les règles « stats » (voir regles-stats.txt du tableau de bord).
- *
- * Rien de personnel n'est envoyé : pas d'adresse IP enregistrée, pas d'identifiant durable. Chaque appareil
- * retient seulement (dans son navigateur) le jour et le mois où il a déjà été compté, pour compter
- * chaque visiteur une fois par jour et par mois. La base reçoit surtout des compteurs :
- *
- *   stats/<site>/jours/AAAA-MM-JJ   visiteurs, vues, nouveaux, appli, appareils/{mobile|ordi},
- *                                   pages/<page> (visiteurs du jour par page)
- *       et aussi                    visites (visites = passages, une visite s'arrête après 30 min sans rien),
- *                                   heures/<0-23> (visites par heure), sources/<source> (d'où vient la visite),
- *                                   revenus (visiteurs déjà venus un autre jour), retours/<délai>,
- *                                   systemes/<système>, navigateurs/<navigateur>,
- *                                   temps/<page>/{s,n} (secondes passées sur la page, nombre d'affichages),
- *                                   erreurs/<page>, bugs/<id> = { m: message, f: fichier, p, t },
- *                                   contenus/<type>/<id> (séries, recherches… consultées),
- *                                   prives (visiteurs en navigation privée : ni « nouveaux » ni comptés dans le total,
- *                                   puisque leur navigateur oublie qu'ils sont déjà venus)
- *   stats/<site>/mois/AAAA-MM       visiteurs
- *   stats/<site>/total              visiteurs, vues
- *   stats/<site>/noms/<type>/<id>   nom affiché d'un contenu
- *   stats/<site>/direct/<visite>    { p: page, t: heure } : les visites en cours (effacées en partant)
- *
- * <page> = premier dossier de l'adresse sous la racine du site (« uno » pour /uno/), ou « accueil ».
- * La racine du site est le dossier qui contient ce fichier. Pour un site d'une seule page à onglets :
- *   - data-page="carte" sur la balise donne le nom de la page affichée à l'ouverture ;
- *   - window.suivi.page('itineraires') compte le passage sur un autre onglet (une page vue de plus,
- *     et un visiteur de plus pour cet onglet s'il ne l'avait pas encore ouvert ce jour-là).
- *
- * Actions : window.suivi.action('parties-en-ligne', 'uno') ajoute 1 à
- *   stats/<site>/jours/AAAA-MM-JJ/actions/<action>/<page>   et   stats/<site>/total/actions/<action>/<page>
- * (une partie lancée, un formulaire envoyé, un clic sur un lien…). Sans <page> : la page actuelle.
- * Chaque action est aussi notée dans stats/<site>/jours/AAAA-MM-JJ/journal/<id> = { a: action, p: page,
- * t: heure du serveur }. Le tableau de bord affiche les actions dont le nom commence par « parties » comme
- * des parties jouées, avec le détail par mode.
- * Pour une partie en plusieurs manches : const ref = window.suivi.action('parties-telephone', 'skyjo', { m: 1 })
- * note m (nombre de manches) dans le journal, puis window.suivi.manches(ref, 3) le met à jour.
- * Joueurs : { j: '3+1' } (3 joueurs et 1 bot) à l'action, puis window.suivi.manches(ref, 2, '2+1') ajoute
- * ceux de la manche suivante : j devient « 3+1,2+1 » (un nombre par manche, « +bots » s'il y en a).
- * Durée et fin : window.suivi.partie(ref, { d: 340, x: true }) note la durée en secondes, et que la partie
- * est allée jusqu'au bout (sinon elle compte comme abandonnée).
- *
- * Contenus : window.suivi.contenu('serie', '12345', 'One Piece') compte une consultation de ce contenu
- * (une fois par visite) ; window.suivi.recherche('one piece') compte une recherche.
- *
- * Pas compté : localhost, hors connexion, les robots (Google, Apple, Bing…), et un appareil où l'on a ouvert le site avec ?suivi=off
- * (?suivi=on pour annuler).
- */
+//Suivi des visites sur le site
+
 (() => {
   const FUSEAU = 'Europe/Paris';
 
