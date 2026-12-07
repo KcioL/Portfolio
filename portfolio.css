@@ -353,6 +353,103 @@ footer { background: var(--bg-alt); padding: 30px; text-align: center; border-to
 @keyframes apparitionFondu { from { opacity: 0; } to { opacity: 1; } }
 @keyframes glissementHaut { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
+/* --- MES SITES --- */
+.mention-ia {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 16px;
+    border: 1px solid var(--main-neon);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--main-neon);
+}
+
+/* flex plutôt que grid pour centrer la dernière ligne quand elle n'est pas pleine */
+.grille-sites {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+.grille-sites .carte-site { width: calc((100% - 75px) / 4); }
+@media (max-width: 1000px) { .grille-sites .carte-site { width: calc((100% - 25px) / 2); } }
+@media (max-width: 600px)  { .grille-sites .carte-site { width: 100%; } }
+
+/* --teinte = couleur propre à chaque site (mise dans le style de la carte) */
+.carte-site, .carte-pocketdeck {
+    --teinte: var(--main-neon);
+    background: var(--card-bg);
+    border: 1px solid transparent;
+    border-radius: 20px;
+    padding: 25px;
+    transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.carte-site { display: flex; flex-direction: column; }
+.carte-site:hover, .carte-pocketdeck:hover {
+    transform: translateY(-8px);
+    border-color: var(--teinte);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--teinte) 35%, transparent);
+}
+.carte-site h3, .carte-pocketdeck h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.carte-site p, .carte-pocketdeck p { color: var(--text-muted); font-size: 0.9rem; flex-grow: 1; margin-bottom: 15px; }
+
+/* logo du site (récupéré sur chaque site, dans files/sites/) */
+.icone-site {
+    width: 60px; height: 60px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+.icone-site img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carte-site:hover .icone-site, .carte-pocketdeck:hover .icone-site {
+    box-shadow: 0 0 18px color-mix(in srgb, var(--teinte) 50%, transparent);
+}
+.carte-site:hover .icone-site, .carte-pocketdeck:hover .icone-site { transform: rotate(-8deg) scale(1.12); }
+
+.lien-site { font-size: 0.8rem; color: var(--teinte); font-weight: 600; }
+.lien-site i { margin-left: 4px; transition: transform 0.3s; }
+.carte-site:hover .lien-site i { transform: translate(3px, -3px); }
+
+/* PocketDeck : carte large sous la grille */
+.carte-pocketdeck {
+    --teinte: #7cc4ff;
+    display: flex; gap: 20px; align-items: flex-start;
+    margin-top: 25px;
+    cursor: pointer;
+}
+.carte-pocketdeck .icone-site { flex-shrink: 0; margin-bottom: 0; }
+.etiquette {
+    font-size: 0.7rem; font-weight: 600; vertical-align: middle;
+    padding: 2px 10px; margin-left: 8px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--teinte) 15%, transparent);
+    color: var(--teinte);
+}
+
+/* Boutons de téléchargement de PocketDeck */
+.boutons-pocketdeck { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.boutons-pocketdeck .bouton-telecharger {
+    font-size: 0.85rem; font-weight: 600;
+    padding: 5px 14px;
+    border: 1px solid var(--teinte); border-radius: 20px;
+    color: var(--teinte);
+    transition: background 0.3s, color 0.3s;
+}
+.boutons-pocketdeck .bouton-telecharger:hover { background: var(--teinte); color: var(--bg-color); }
+.contenu-modale .bouton-telecharger { display: inline-block; margin-top: 20px; }
+
+/* Apparition au défilement (classe ajoutée dans portfolio.js), une carte après l'autre */
+.a-apparaitre { opacity: 0; transform: translateY(30px); }
+.a-apparaitre.visible {
+    opacity: 1; transform: none;
+    transition: opacity 0.6s ease var(--delai, 0s), transform 0.6s ease var(--delai, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+    .a-apparaitre { opacity: 1; transform: none; }
+}
+
 /* RESPONSIVE */
 @media (max-width: 768px) {
     .menu-liens {

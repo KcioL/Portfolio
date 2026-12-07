@@ -24,7 +24,8 @@ const gestionMenu = () => {
 
 /* --- GESTION DES MODALES (Projets) --- */
 const gestionModales = () => {
-    const cartesProjet = document.querySelectorAll('.carte-projet');
+    // toutes les cartes qui ont une fenêtre de détail (projets + PocketDeck)
+    const cartesProjet = document.querySelectorAll('[data-id]');
     const boutonsFermer = document.querySelectorAll('.bouton-fermer');
 
     // Ouvrir la modale au clic sur une carte
@@ -33,7 +34,7 @@ const gestionModales = () => {
             
             // --- PROTECTION CLIC PDF ---
             // Si l'utilisateur clique sur le bouton PDF, on ne fait rien
-            if (e.target.closest('.bouton-pdf')) {
+            if (e.target.closest('.bouton-pdf, .bouton-telecharger')) {
                 return; 
             }
 
@@ -64,9 +65,31 @@ const gestionModales = () => {
     });
 }
 
+/* --- APPARITION DES CARTES DE SITES AU DÉFILEMENT --- */
+const gestionApparition = () => {
+    const cartes = document.querySelectorAll('.carte-site, .carte-pocketdeck');
+    if (!('IntersectionObserver' in window)) return; // vieux navigateur : cartes affichées directement
+
+    const io = new IntersectionObserver((entrees) => {
+        entrees.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
+        });
+    }, { threshold: 0.15 });
+
+    cartes.forEach((carte) => {
+        carte.classList.add('a-apparaitre');
+        // une fois apparue, on enlève les classes pour que le survol ne garde pas le délai
+        carte.addEventListener('transitionend', () => carte.classList.remove('a-apparaitre', 'visible'), { once: true });
+        io.observe(carte);
+    });
+}
+
 // Initialisation
 gestionMenu();
 gestionModales();
+gestionApparition();
 
 // Défilement doux (Smooth scrolling)
 document.querySelectorAll('a[href^="#"]').forEach(ancre => {
@@ -103,7 +126,7 @@ const gestionStatistiques = () => {
     };
 
     // Sections lues : comptées quand elles sont à moitié visibles à l'écran
-    const sections = { home: 'accueil', about: 'a-propos', projects: 'projets', resume: 'cv', contact: 'contact' };
+    const sections = { home: 'accueil', about: 'a-propos', projects: 'projets', sites: 'sites', resume: 'cv', contact: 'contact' };
     if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((entrees) => {
             entrees.forEach((e) => { if (e.isIntersecting && sections[e.target.id]) compterPage(sections[e.target.id]); });
@@ -129,6 +152,32 @@ const gestionStatistiques = () => {
     // Boutons d'accueil « Voir mes projets » et « Me contacter »
     document.querySelectorAll('.bouton-neon[href^="#"]').forEach((b) => {
         b.addEventListener('click', () => suivi((s) => s.action(b.getAttribute('href') === '#contact' ? 'clic-contacter' : 'clic-voir-projets', 'accueil')));
+    });
+
+    // Clic vers un de mes sites
+    document.querySelectorAll('.carte-site').forEach((lien) => {
+        lien.addEventListener('click', () => {
+            const nom = new URL(lien.href).pathname.split('/').filter(Boolean).pop() || 'site';
+            suivi((s) => s.action('clic-site', nom.toLowerCase()));
+        });
+    });
+
+    // PocketDeck n'a pas de PDF : on le compte à part
+    const pocketdeck = document.querySelector('.carte-pocketdeck');
+    if (pocketdeck) {
+        pocketdeck.addEventListener('click', (e) => {
+            if (e.target.closest('.bouton-telecharger')) return; // compté plus bas
+            compterPage('pocketdeck');
+            suivi((s) => s.contenu('projet', 'pocketdeck', 'PocketDeck'));
+        });
+    }
+
+    // Téléchargements de PocketDeck (depuis la carte ou la fenêtre)
+    document.querySelectorAll('.bouton-telecharger').forEach((lien) => {
+        lien.addEventListener('click', () => {
+            compterPage('pocketdeck');
+            suivi((s) => s.action('telechargements', 'pocketdeck'));
+        });
     });
 
     // PDF téléchargés (projets et CV)
